@@ -4,7 +4,7 @@ Guidance for working in this repository.
 
 ## What this is
 
-A free online **CV / resume builder** (deployed at cv-generate.xyz). A
+A free online **CV / resume builder** (live at https://s1mplyy.github.io/cv-builder/). A
 single-page app: a `Controls` sidebar on the left and a live, inline-editable
 CV preview on the right. Users edit fields directly (`contenteditable`),
 pick color schemes/fonts, upload a photo, and export to PDF. No backend, no

@@ -11,7 +11,7 @@ print-ready PDF. No sign-up, no server, and your data never leaves your device.
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-![The CV Builder editor](docs/screenshots/editor.png)
+![Demo: start from the example CV, edit the name on the page, switch accent colours, templates and fonts, then open Check and download](docs/screenshots/demo.gif)
 
 ## Features
 

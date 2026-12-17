@@ -18,7 +18,7 @@
       "@context": "https://schema.org",
       "@type": "SiteNavigationElement",
       "name": "CV Maker Navigation",
-      "url": "https://www.cv-generate.xyz/"
+      "url": "https://s1mplyy.github.io/cv-builder/"
     };
     
     const script = document.createElement('script');

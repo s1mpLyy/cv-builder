@@ -136,13 +136,13 @@
   <meta name="keywords" content="free CV maker, resume builder online, professional CV template, resume generator, CV creator, job application resume, career resume builder, PDF resume export" />
   <meta name="author" content="CV Maker Team" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://www.cv-generate.xyz/" />
+  <link rel="canonical" href="https://s1mplyy.github.io/cv-builder/" />
   <link rel="alternate" type="text/markdown" href="{base}/llms.txt" title="Instructions for AI agents" />
 
   <!-- Enhanced Open Graph for this page -->
   <meta property="og:title" content="Free CV Maker - Create Professional Resume in 5 Minutes" />
   <meta property="og:description" content="Build a professional CV instantly with our free online resume builder. Choose from elegant templates, customize colors & fonts, and export as PDF." />
-  <meta property="og:url" content="https://www.cv-generate.xyz/" />
+  <meta property="og:url" content="https://s1mplyy.github.io/cv-builder/" />
   <meta property="og:type" content="website" />
 
   <!-- Twitter Card for this page -->
@@ -158,12 +158,12 @@
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://www.cv-generate.xyz/"
+        "item": "https://s1mplyy.github.io/cv-builder/"
       }, {
         "@type": "ListItem",
         "position": 2,
         "name": "CV Maker",
-        "item": "https://www.cv-generate.xyz/"
+        "item": "https://s1mplyy.github.io/cv-builder/"
       }]
     }
   </script>
@@ -175,7 +175,7 @@
       "@type": "HowTo",
       "name": "How to Create a Professional CV in 5 Minutes",
       "description": "Step-by-step guide to creating a professional CV using our online resume builder",
-      "image": "https://www.cv-generate.xyz/og-image.jpg",
+      "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg",
       "totalTime": "PT5M",
       "estimatedCost": {
         "@type": "MonetaryAmount",
@@ -186,27 +186,27 @@
         "@type": "HowToStep",
         "name": "Choose a Color Scheme",
         "text": "Select from our professional color schemes or customize your own colors using the circular color pickers.",
-        "image": "https://www.cv-generate.xyz/og-image.jpg"
+        "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg"
       }, {
         "@type": "HowToStep",
         "name": "Add Your Information",
         "text": "Click on any text field to edit your personal information, work experience, education, and skills.",
-        "image": "https://www.cv-generate.xyz/og-image.jpg"
+        "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg"
       }, {
         "@type": "HowToStep",
         "name": "Upload Profile Photo",
         "text": "Click on the profile image area to upload your professional photo, or use our elegant SVG placeholder.",
-        "image": "https://www.cv-generate.xyz/og-image.jpg"
+        "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg"
       }, {
         "@type": "HowToStep",
         "name": "Customize Font and Style",
         "text": "Choose from professional fonts like Inter, Roboto, Lato, Poppins, or Open Sans to match your style.",
-        "image": "https://www.cv-generate.xyz/og-image.jpg"
+        "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg"
       }, {
         "@type": "HowToStep",
         "name": "Export as PDF",
         "text": "Click the 'Export as PDF' button to download your professional CV in high-quality PDF format.",
-        "image": "https://www.cv-generate.xyz/og-image.jpg"
+        "image": "https://s1mplyy.github.io/cv-builder/og-image.jpg"
       }]
     }
   </script>

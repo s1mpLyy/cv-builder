@@ -15,7 +15,7 @@ import { TEMPLATES } from "$lib/stores/templateStore.js";
 import { FONT_IDS } from "$lib/config/fonts.js";
 
 export const FORMAT_VERSION = 1;
-export const SITE = "https://www.cv-generate.xyz";
+export const SITE = "https://s1mplyy.github.io/cv-builder";
 
 const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
 const SECTION_IDS = Object.keys(BUILTIN_SECTIONS);

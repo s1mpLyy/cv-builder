@@ -4,25 +4,25 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
-    <loc>https://www.cv-generate.xyz/</loc>
+    <loc>https://s1mplyy.github.io/cv-builder/</loc>
     <lastmod>2024-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.cv-generate.xyz/ai</loc>
+    <loc>https://s1mplyy.github.io/cv-builder/ai</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.cv-generate.xyz/privacy</loc>
+    <loc>https://s1mplyy.github.io/cv-builder/privacy</loc>
     <lastmod>2024-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.cv-generate.xyz/terms</loc>
+    <loc>https://s1mplyy.github.io/cv-builder/terms</loc>
     <lastmod>2024-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

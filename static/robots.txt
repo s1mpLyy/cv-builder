@@ -8,7 +8,7 @@ Disallow: /admin/
 Crawl-delay: 1
 
 # Sitemap location
-Sitemap: https://www.cv-generate.xyz/sitemap.xml
+Sitemap: https://s1mplyy.github.io/cv-builder/sitemap.xml
 
 # Additional directives for major search engines
 User-agent: Googlebot
