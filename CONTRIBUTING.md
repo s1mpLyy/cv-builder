@@ -32,8 +32,12 @@ you spend time on it.
 
 ## Before you open a pull request
 
-There is no automated test suite yet, so please check your change by hand:
+Run the tests with `npm test` ([Vitest](https://vitest.dev); `npm run test:watch` re-runs them as you edit).
+Tests live next to the code they cover, as `*.test.js` files. They cover the
+pure logic (the CV check rules and the resume JSON import/export); the editor
+and PDF export are still checked by hand:
 
+- [ ] `npm test` passes.
 - [ ] `npm run build` succeeds.
 - [ ] The editor works in `npm run preview`.
 - [ ] Download a PDF (print to PDF) with each template you touched and check it fits and looks right.

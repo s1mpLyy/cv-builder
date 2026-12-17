@@ -28,8 +28,10 @@ accounts — everything runs client-side.
 - `npm run deploy` — build and deploy to Cloudflare (Workers static assets,
   config in `wrangler.jsonc`; needs `wrangler login` or `CLOUDFLARE_API_TOKEN`).
 
-There is no test suite and no linter configured. UI changes are verified
-manually in the browser.
+- `npm test` — run the Vitest unit tests (`*.test.js` next to the code; CI runs
+  them). They cover pure logic only: `cvCheck.js` and `agent/cvFormat.js`.
+
+There is no linter configured. UI changes are verified manually in the browser.
 
 ## Architecture
 
