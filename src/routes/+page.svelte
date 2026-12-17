@@ -35,6 +35,25 @@
     minimal: { component: Minimal, props: {} },
   };
 
+  // Undo/redo shortcuts. Inside a text field the browser's own undo keeps
+  // working letter by letter; elsewhere they step through cvHistory.
+  let mod = 'Ctrl';
+  onMount(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) mod = '⌘';
+  });
+
+  function onShortcut(e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented) return;
+    const t = e.target;
+    if (t?.isContentEditable || t?.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    if ($startOpen) return;
+    const key = e.key.toLowerCase();
+    if (key === 'z' && !e.shiftKey) cvHistory.undo();
+    else if ((key === 'z' && e.shiftKey) || (key === 'y' && e.ctrlKey && !e.shiftKey)) cvHistory.redo();
+    else return;
+    e.preventDefault();
+  }
+
   $: current = templates[$selectedTemplate] || templates.clean;
   $: cvVars = `${styleVars($cvStyle)}; --cv-head-font: ${fontFamily($headingFont)}; ${backgroundVars($cvStore, $cvStyle)}`;
   $: pageSize = $cvStyle.paper === 'letter' ? 'letter' : 'A4';
@@ -212,7 +231,7 @@
   </script>
 </svelte:head>
 
-<svelte:window on:click={(e) => menu?.open && !menu.contains(e.target) && closeMenu()} />
+<svelte:window on:click={(e) => menu?.open && !menu.contains(e.target) && closeMenu()} on:keydown={onShortcut} />
 
 <div class="min-h-screen flex flex-col bg-desk text-ink">
   <header class="no-print sticky top-0 z-30 bg-paper border-b border-line flex items-center gap-1.5 sm:gap-3 px-3 sm:px-5 h-[60px]">
@@ -221,10 +240,10 @@
       <span class="hidden sm:inline font-display text-base font-extrabold whitespace-nowrap">CV Generator</span>
     </a>
 
-    <button class="btn btn-ghost w-11 px-0" on:click={cvHistory.undo} disabled={!$cvHistory.canUndo} aria-label="Undo" title="Undo">
+    <button class="btn btn-ghost w-11 px-0" on:click={cvHistory.undo} disabled={!$cvHistory.canUndo} aria-label="Undo" title="Undo ({mod}+Z)" aria-keyshortcuts="Control+Z Meta+Z">
       <Icon name="undo" size={18} />
     </button>
-    <button class="btn btn-ghost w-11 px-0" on:click={cvHistory.redo} disabled={!$cvHistory.canRedo} aria-label="Redo" title="Redo">
+    <button class="btn btn-ghost w-11 px-0" on:click={cvHistory.redo} disabled={!$cvHistory.canRedo} aria-label="Redo" title="Redo ({mod === 'Ctrl' ? 'Ctrl+Y' : '⌘+Shift+Z'})" aria-keyshortcuts="Control+Y Control+Shift+Z Meta+Shift+Z">
       <Icon name="redo" size={18} />
     </button>
     <span class="hidden md:inline text-[13px] text-muted whitespace-nowrap" title="Your CV is saved in this browser. Nothing is uploaded.">Saved on this device</span>
