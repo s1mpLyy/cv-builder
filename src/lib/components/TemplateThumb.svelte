@@ -6,7 +6,7 @@
 
   $: side = template === 'classic' || template === 'classicRight';
   $: band = template === 'header';
-  $: centred = template === 'minimal';
+  $: centred = template === 'minimal' || template === 'harvard';
   const bars = [100, 92, 60, 0, 96, 84, 90, 48, 0, 88, 70, 94, 0, 80, 96, 56, 0, 90, 64];
 </script>
 

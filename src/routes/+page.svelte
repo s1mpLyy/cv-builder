@@ -11,6 +11,7 @@
   import ModernHeader from '$lib/templates/ModernHeader.svelte';
   import Minimal from '$lib/templates/Minimal.svelte';
   import Clean from '$lib/templates/Clean.svelte';
+  import Harvard from '$lib/templates/Harvard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Logo from '$lib/components/Logo.svelte';
   import ImportDialog from '$lib/components/ImportDialog.svelte';
@@ -33,6 +34,7 @@
     classicRight: { component: ClassicSidebar, props: { reverse: true } },
     header: { component: ModernHeader, props: {} },
     minimal: { component: Minimal, props: {} },
+    harvard: { component: Harvard, props: {} },
   };
 
   // Undo/redo shortcuts. Inside a text field the browser's own undo keeps

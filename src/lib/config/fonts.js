@@ -13,6 +13,7 @@ export const FONTS = [
   { id: 'spacegrotesk', label: 'Space Grotesk', family: '"Space Grotesk", sans-serif', url: gf('Space+Grotesk:wght@300;400;500;600;700') },
   { id: 'merriweather', label: 'Merriweather', family: '"Merriweather", serif', url: gf('Merriweather:wght@300;400;700') },
   { id: 'playfair', label: 'Playfair Display', family: '"Playfair Display", serif', url: gf('Playfair+Display:wght@400;500;600;700') },
+  { id: 'garamond', label: 'EB Garamond', family: '"EB Garamond", Garamond, serif', url: gf('EB+Garamond:wght@400;500;600;700') },
   { id: 'sourceserif', label: 'Source Serif', family: '"Source Serif 4", serif', url: gf('Source+Serif+4:wght@300;400;600;700') },
 ];
 

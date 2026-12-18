@@ -8,6 +8,8 @@
   import { cvStyle, defaultStyle } from '$lib/stores/styleStore.js';
   import { started, startOpen } from '$lib/stores/uiStore.js';
   import { applyAccent } from '$lib/utils/colour.js';
+  import { selectedFont, headingFont } from '$lib/stores/fontStore.js';
+  import { loadFont } from '$lib/utils/fontLoader.js';
   import Icon from './Icon.svelte';
   import Logo from './Logo.svelte';
   import TemplateThumb from './TemplateThumb.svelte';
@@ -16,10 +18,10 @@
 
   const filters = [
     { id: 'all', label: 'All' },
-    { id: 'simple', label: 'Simple', ids: ['clean', 'centred', 'compact'] },
+    { id: 'simple', label: 'Simple', ids: ['clean', 'centred', 'harvard', 'compact'] },
     { id: 'photo', label: 'With photo', ids: ['clean', 'band', 'sidebar', 'sidebarRight'] },
     { id: 'columns', label: 'Two columns', ids: ['sidebar', 'sidebarRight'] },
-    { id: 'ats', label: 'Easy for hiring software to read', ids: ['clean', 'centred', 'compact', 'band'] },
+    { id: 'ats', label: 'Easy for hiring software to read', ids: ['harvard', 'clean', 'centred', 'compact', 'band'] },
   ];
   let filter = filters[0];
   $: shown = PRESETS.filter((p) => !filter.ids || filter.ids.includes(p.id));
@@ -33,6 +35,12 @@
     selectedTemplate.set(preset.template);
     cvStyle.update((s) => ({ ...defaultStyle, paper: s.paper, ...preset.style }));
     applyAccent(preset.accent);
+    if (preset.fonts) {
+      headingFont.set(preset.fonts.heading);
+      selectedFont.set(preset.fonts.body);
+      loadFont(preset.fonts.heading).catch(() => {});
+      loadFont(preset.fonts.body).catch(() => {});
+    }
     enter();
   }
 
