@@ -68,7 +68,10 @@ export function importCv(input, { source = "data" } = {}) {
   }
 
   importNotice.set({
-    message: source === "link" ? "Resume loaded from the link." : "Resume loaded.",
+    message:
+      source === "link" ? "Resume loaded from the link."
+      : source === "word" ? "Resume loaded from your Word file. Check each section, Word layouts vary."
+      : "Resume loaded.",
     warnings,
     canUndo: true,
   });

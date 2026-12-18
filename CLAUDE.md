@@ -29,7 +29,8 @@ accounts — everything runs client-side.
   config in `wrangler.jsonc`; needs `wrangler login` or `CLOUDFLARE_API_TOKEN`).
 
 - `npm test` — run the Vitest unit tests (`*.test.js` next to the code; CI runs
-  them). They cover pure logic only: `cvCheck.js` and `agent/cvFormat.js`.
+  them). They cover pure logic only: `cvCheck.js`, `agent/cvFormat.js` and
+  `agent/docxImport.js` (fixtures in `agent/fixtures/`).
 
 There is no linter configured. UI changes are verified manually in the browser.
 
@@ -78,7 +79,10 @@ There is no linter configured. UI changes are verified manually in the browser.
   the prompt, JSON Schema, example and `/llms.txt` from the app's own
   constants (served by prerendered endpoints in `src/routes/`); `cvBridge.js`
   applies imports to the stores, handles `#cv=` / `#cv-url=` links and exposes
-  `window.cvGenerator`. When you add a CV field, template, font or style
+  `window.cvGenerator`. `docxImport.js` reads a Word `.docx` in the browser
+  (unzips with `DecompressionStream`, no library), guesses the sections from
+  the headings and returns the same format, so it goes through `parseCvData`
+  and its escaping too; it is lazy-loaded by the Import dialog. When you add a CV field, template, font or style
   option, add it to `cvFormat.js` too so agents can set it.
 - `src/lib/utils/fontLoader.js` — dynamic Google Fonts loading (load on
   select, preload on hover).

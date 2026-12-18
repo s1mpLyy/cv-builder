@@ -10,6 +10,9 @@
   let json = '';
   let error = '';
   let copied = '';
+  let reading = false;
+  let dragging = false;
+  let fileInput;
 
   export function open() {
     error = '';
@@ -29,6 +32,36 @@
     }
     json = '';
     close();
+  }
+
+  // Word import: read the .docx in the browser (the parser is loaded only
+  // when someone uses it), then load it like any other import.
+  async function loadWord(file) {
+    if (!file) return;
+    error = '';
+    if (!/\.docx$/i.test(file.name) && file.type !== 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
+      error = /\.doc$/i.test(file.name)
+        ? 'This is an older .doc file. Open it in Word, choose Save As, pick .docx, then import that file.'
+        : 'Pick a Word document (.docx).';
+      return;
+    }
+    reading = true;
+    try {
+      const { docxToCvData } = await import('$lib/agent/docxImport.js');
+      const result = importCv(await docxToCvData(await file.arrayBuffer()), { source: 'word' });
+      if (!result.ok) error = result.error;
+      else close();
+    } catch (e) {
+      error = e?.message || "Couldn't read this file.";
+    } finally {
+      reading = false;
+      if (fileInput) fileInput.value = '';
+    }
+  }
+
+  function drop(e) {
+    dragging = false;
+    loadWord(e.dataTransfer?.files?.[0]);
   }
 
   async function copy(what) {
@@ -53,14 +86,37 @@
   class="no-print w-[min(560px,calc(100vw-24px))] rounded-2xl p-0 border border-line shadow-[0_24px_64px_rgba(21,23,26,.3)] bg-paper text-ink backdrop:bg-black/40"
   aria-labelledby="import-title"
   on:click={(e) => e.target === dialog && close()}
+  on:dragover|preventDefault={() => (dragging = true)}
+  on:dragleave={(e) => e.target === dialog && (dragging = false)}
+  on:drop|preventDefault={drop}
 >
   <div class="p-5 flex flex-col gap-5">
     <div class="flex items-start justify-between gap-3">
       <div>
         <h2 id="import-title" class="font-display text-2xl font-extrabold tracking-[-0.02em]">Import your resume</h2>
-        <p class="text-[13px] text-muted mt-0.5">Paste resume data in JSON, for example written by ChatGPT, Claude or Gemini.</p>
+        <p class="text-[13px] text-muted mt-0.5">Start from your Word file, or paste resume data in JSON from an AI assistant.</p>
       </div>
       <button class="btn btn-ghost w-10 h-10 px-0 shrink-0" on:click={close} aria-label="Close">×</button>
+    </div>
+
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border-2 border-dashed text-[13px] leading-normal transition-colors {dragging ? 'border-brand bg-sand' : 'border-line'}"
+    >
+      <span class="flex flex-col">
+        <strong>Have a resume in Word?</strong>
+        <span class="text-muted">Choose or drop a .docx file. It's read in your browser and never uploaded.</span>
+      </span>
+      <input
+        bind:this={fileInput}
+        id="cv-import-docx"
+        type="file"
+        accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        class="sr-only"
+        on:change={(e) => loadWord(e.currentTarget.files?.[0])}
+      />
+      <button class="btn btn-primary h-10 text-sm font-semibold" on:click={() => fileInput.click()} disabled={reading}>
+        {reading ? 'Reading…' : 'Choose Word file'}
+      </button>
     </div>
 
     <div class="flex gap-3 p-3.5 rounded-xl bg-sand text-[13px] leading-normal">

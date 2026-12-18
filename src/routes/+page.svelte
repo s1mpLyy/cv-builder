@@ -256,7 +256,7 @@
       <Icon name={$darkMode ? 'sun' : 'moon'} size={18} />
     </button>
     <button class="btn btn-quiet hidden md:inline-flex" on:click={() => startOpen.set(true)}>Templates</button>
-    <button class="btn btn-quiet hidden md:inline-flex" on:click={() => importDialog.open()} title="Import resume JSON, e.g. from an AI assistant">Import</button>
+    <button class="btn btn-quiet hidden md:inline-flex" on:click={() => importDialog.open()} title="Import a resume from Word (.docx) or JSON from an AI assistant">Import</button>
 
     <details class="relative" bind:this={menu}>
       <summary class="btn btn-ghost w-11 px-0 list-none cursor-pointer" aria-label="More"><Icon name="menu" size={18} /></summary>

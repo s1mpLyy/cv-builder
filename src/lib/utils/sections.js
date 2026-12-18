@@ -1,6 +1,15 @@
 import { BUILTIN_SECTIONS } from '$lib/stores/cvStore';
 
-const strip = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
+// Stored HTML to the plain text shown in the outline (Svelte escapes it again).
+const strip = (s) =>
+  String(s ?? '')
+    .replace(/<[^>]*>/g, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, '&');
 
 export function sectionLabel(cv, id) {
   if (id.startsWith('custom-')) {

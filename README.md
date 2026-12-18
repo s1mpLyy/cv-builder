@@ -22,6 +22,7 @@ print-ready PDF. No sign-up, no server, and your data never leaves your device.
 - **Fits on one page.** A live page meter and a one-click "fit to one page".
 - **CV check.** Rule-based tips before you download, computed locally.
 - **PDF export** through the browser's print engine, so text stays selectable and sharp.
+- **Import from Word.** Drop in an existing `.docx` resume; it's read in your browser and sorted into sections for you to check.
 - **Works with AI assistants.** A public resume JSON format (`/llms.txt`, `/cv-schema.json`) lets ChatGPT, Claude and others fill in your CV.
 - **Private by design.** Everything is saved in your browser's `localStorage`.
 - Dark mode, keyboard accessible, and usable on phones.
@@ -63,7 +64,7 @@ src/
     templates/     CV layout templates (pure consumers of the CV store)
     components/    editor UI and CV building blocks
     stores/        CV data, fonts, styles, history (undo/redo), UI state
-    agent/         the resume JSON format for AI agents
+    agent/         the resume JSON format for AI agents, and the Word (.docx) importer
     utils/         page fitting, CV check, font loading
 static/            favicon, robots.txt, sitemap, OG image
 ```
