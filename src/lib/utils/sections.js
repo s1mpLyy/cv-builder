@@ -45,7 +45,8 @@ export function showOnPage(sectionId) {
     document.querySelector('#cv h1') ||
     document.getElementById('cv');
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   el.classList.add('cv-flash');
   setTimeout(() => el.classList.remove('cv-flash'), 1800);
 }
