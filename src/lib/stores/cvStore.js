@@ -188,6 +188,26 @@ export const BUILTIN_SECTIONS = {
 };
 
 /**
+ * Give entries with a missing or repeated `id` a new one. Lists on the page are
+ * keyed by id, and Svelte stops rendering when two entries share a key.
+ */
+export function withUniqueIds(entries) {
+  const taken = new Set(entries.map((e) => String(e.id)));
+  const seen = new Set();
+  let next = Date.now();
+  return entries.map((entry) => {
+    const { id } = entry;
+    if (id != null && id !== "" && !seen.has(String(id))) {
+      seen.add(String(id));
+      return entry;
+    }
+    while (taken.has(String(next))) next++;
+    taken.add(String(next));
+    return { ...entry, id: next };
+  });
+}
+
+/**
  * Bring data saved by older versions up to the current shape: tools were
  * plain strings, and section order/visibility/custom sections didn't exist.
  */
@@ -202,9 +222,18 @@ export function normalizeCv(cv) {
     )
     .filter(Boolean);
 
-  const customSections = (Array.isArray(cv.customSections) ? cv.customSections : []).filter(
-    (c) => c && typeof c === "object" && c.id != null
+  const customSections = withUniqueIds(
+    (Array.isArray(cv.customSections) ? cv.customSections : []).filter(
+      (c) => c && typeof c === "object" && c.id != null
+    )
   );
+
+  const entries = {};
+  for (const key of ["workEntries", "education", "projects", "certifications", "languages"]) {
+    if (Array.isArray(cv[key])) {
+      entries[key] = withUniqueIds(cv[key].filter((e) => e && typeof e === "object"));
+    }
+  }
 
   const known = [
     ...Object.keys(BUILTIN_SECTIONS),
@@ -218,7 +247,7 @@ export function normalizeCv(cv) {
     known.includes(id)
   );
 
-  return { ...cv, tools, customSections, sectionOrder: order, hiddenSections: hidden };
+  return { ...cv, ...entries, tools, customSections, sectionOrder: order, hiddenSections: hidden };
 }
 
 export const cvStore = persisted(STORAGE_KEY, defaultCv, isValidCv, normalizeCv);

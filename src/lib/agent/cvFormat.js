@@ -9,7 +9,7 @@
 // before it reaches the contenteditable fields, which render with
 // bind:innerHTML.
 
-import { BUILTIN_SECTIONS } from "#lib/stores/cvStore.js";
+import { BUILTIN_SECTIONS, withUniqueIds } from "#lib/stores/cvStore.js";
 import { STYLE_OPTIONS } from "#lib/stores/styleStore.js";
 import { TEMPLATES } from "#lib/stores/templateStore.js";
 import { FONT_IDS } from "#lib/config/fonts.js";
@@ -99,18 +99,15 @@ export function parseCvData(input) {
     throw new Error("No resume content found. Put at least a \"name\" inside \"cv\".");
   }
 
-  let n = 0;
-  const id = (given) => (given != null && given !== "" ? given : Date.now() + n++);
-
   const work = list(src.workEntries ?? src.experience).map((w) => ({
-    id: id(w.id),
+    id: w.id,
     title: html(w.title ?? join(w.role ?? w.position, w.company, " - ")),
     date: html(w.date ?? join(w.start, w.end, " - ")),
     description: html(w.description ?? w.highlights ?? w.bullets),
   }));
 
   const education = list(src.education).map((e) => ({
-    id: id(e.id),
+    id: e.id,
     degree: html(e.degree),
     field: html(e.field),
     institution: html(e.institution ?? e.school),
@@ -121,8 +118,8 @@ export function parseCvData(input) {
 
   const languages = list(src.languages).map((l) =>
     typeof l === "string"
-      ? { id: id(), name: html(l), proficiency: "" }
-      : { id: id(l.id), name: html(l.name ?? l.language), proficiency: html(l.proficiency ?? l.level) }
+      ? { id: null, name: html(l), proficiency: "" }
+      : { id: l.id, name: html(l.name ?? l.language), proficiency: html(l.proficiency ?? l.level) }
   );
 
   const tools = list(src.tools ?? src.skills).map((t) => {
@@ -132,7 +129,7 @@ export function parseCvData(input) {
   });
 
   const projects = list(src.projects).map((p) => ({
-    id: id(p.id),
+    id: p.id,
     name: html(p.name),
     link: html(p.link ?? p.url),
     date: html(p.date),
@@ -140,17 +137,17 @@ export function parseCvData(input) {
   }));
 
   const certifications = list(src.certifications).map((c) => ({
-    id: id(c.id),
+    id: c.id,
     name: html(c.name),
     issuer: html(c.issuer),
     date: html(c.date),
   }));
 
-  const customSections = list(src.customSections).map((c) => ({
-    id: id(c.id),
+  const customSections = withUniqueIds(list(src.customSections).map((c) => ({
+    id: c.id,
     title: html(c.title),
     body: html(c.body ?? c.content),
-  }));
+  })));
 
   const photo = String(src.profileImage ?? src.photo ?? "").trim();
   if (photo && !PHOTO.test(photo)) warnings.push("photo ignored: use an https:// image URL or a data:image/... URL.");
@@ -163,12 +160,12 @@ export function parseCvData(input) {
     location: html(src.location),
     profileImage: PHOTO.test(photo) ? photo : "",
     summary: html(src.summary),
-    workEntries: work,
-    education,
-    languages,
+    workEntries: withUniqueIds(work),
+    education: withUniqueIds(education),
+    languages: withUniqueIds(languages),
     tools,
-    projects,
-    certifications,
+    projects: withUniqueIds(projects),
+    certifications: withUniqueIds(certifications),
     customSections,
   };
 

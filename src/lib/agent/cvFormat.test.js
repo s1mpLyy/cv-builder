@@ -112,3 +112,12 @@ describe('base64url links', () => {
     expect(JSON.parse(json)).toEqual(data);
   });
 });
+
+describe('parseCvData ids', () => {
+  it('keeps every entry when the given ids repeat', () => {
+    const { cv } = parseCvData({ name: 'A', workEntries: [{ id: 1, title: 'A' }, { id: 1, title: 'B' }], languages: ['English', 'French'] });
+    expect(cv.workEntries.map((w) => w.title)).toEqual(['A', 'B']);
+    expect(new Set(cv.workEntries.map((w) => w.id)).size).toBe(2);
+    expect(new Set(cv.languages.map((l) => l.id)).size).toBe(2);
+  });
+});

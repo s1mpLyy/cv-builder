@@ -22,7 +22,7 @@
     { id: 'columns', label: 'Two columns', ids: ['sidebar', 'sidebarRight'] },
     { id: 'ats', label: 'Easy for hiring software to read', ids: ['harvard', 'clean', 'centred', 'compact', 'band'] },
   ];
-  let filter = $state(filters[0]);
+  let filter = $state.raw(filters[0]); // raw: compared with === below
   let shown = $derived(PRESETS.filter((p) => !filter.ids || filter.ids.includes(p.id)));
 
   function enter() {

@@ -35,7 +35,9 @@ export function loadSaved() {
  * @param {number} [debounceMs] write debounce in milliseconds
  */
 export function persisted(key, initial, validate, migrate = (v) => v, debounceMs = 300) {
-  const store = writable(initial);
+  // A copy: components change the value in place, and `initial` must stay clean
+  // for "Reset".
+  const store = writable(structuredClone(initial));
 
   onSavedLoaded(() => {
     try {
@@ -48,7 +50,7 @@ export function persisted(key, initial, validate, migrate = (v) => v, debounceMs
           store.set(
             migrate(
               parsed && typeof parsed === "object" && !Array.isArray(parsed)
-                ? { ...initial, ...parsed }
+                ? { ...structuredClone(initial), ...parsed }
                 : parsed
             )
           );
