@@ -1,5 +1,5 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
+  import { cvStore } from '#lib/stores/cvStore.js';
   import WorkEntry from './WorkEntry.svelte';
 
   function addWorkEntry() {
@@ -23,6 +23,6 @@
   <p class="italic opacity-50 text-center my-5 no-print">No work experience yet. Add one below.</p>
 {/if}
 
-<button class="add-btn-3d btn w-full mt-3 no-print" on:click={addWorkEntry}>
+<button class="add-btn-3d btn w-full mt-3 no-print" onclick={addWorkEntry}>
   + Add Work Experience
 </button>

@@ -1,4 +1,4 @@
-import { exampleCv } from '$lib/agent/docs.js';
+import { exampleCv } from '#lib/agent/docs.js';
 
 export const prerender = true;
 

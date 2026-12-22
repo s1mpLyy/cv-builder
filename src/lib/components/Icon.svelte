@@ -1,9 +1,6 @@
 <script>
   // Inline lucide-style icons (no runtime dependency).
-  export let name;
-  export let size = 16;
-  let className = '';
-  export { className as class };
+  let { name, size = 16, class: className = '' } = $props();
 
   const paths = {
     mail: [

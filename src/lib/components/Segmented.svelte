@@ -1,10 +1,9 @@
 <script>
   // A labelled segmented control (radio group drawn as a pill track).
-  export let label;
-  export let options = []; // [{ value, label }]
-  export let value;
+  // options: [{ value, label }]
+  let { label, options = [], value = $bindable() } = $props();
 
-  const id = 'seg-' + Math.random().toString(36).slice(2, 8);
+  const id = $props.id();
 </script>
 
 <div class="panel-row">
@@ -17,7 +16,7 @@
         aria-checked={value === o.value}
         class="flex-1 min-w-0 min-h-[36px] px-1 rounded-[7px] text-[13px] font-medium text-ink transition-colors
           {value === o.value ? 'bg-paper shadow-sm' : 'hover:bg-paper/50'}"
-        on:click={() => (value = o.value)}
+        onclick={() => (value = o.value)}
       >{o.label}</button>
     {/each}
   </div>

@@ -1,11 +1,11 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
-  import { plaintextPaste } from '$lib/actions/plaintextPaste.js';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import { plaintextPaste } from '#lib/actions/plaintextPaste.js';
   import CVSection from './CVSection.svelte';
 
-  export let id;
+  let { id } = $props();
 
-  $: index = $cvStore.customSections.findIndex((c) => c.id === id);
+  let index = $derived($cvStore.customSections.findIndex((c) => c.id === id));
 
   function remove() {
     if (!confirm('Delete this section and its content?')) return;
@@ -18,12 +18,14 @@
 
 {#if index !== -1}
   <CVSection>
-    <span slot="title" class="flex items-start justify-between gap-2">
-      <span class="editable flex-1" contenteditable="true" use:plaintextPaste
-        bind:innerHTML={$cvStore.customSections[index].title}></span>
-      <button class="remove-btn w-6 h-6 text-sm no-print shrink-0" on:click={remove} aria-label="Delete section">×</button>
-    </span>
-    <p class="editable text-sm leading-relaxed whitespace-pre-line" contenteditable="true" use:plaintextPaste
+    {#snippet heading()}
+      <span class="flex items-start justify-between gap-2">
+        <span class="editable flex-1" contenteditable="true" {@attach plaintextPaste}
+          bind:innerHTML={$cvStore.customSections[index].title}></span>
+        <button class="remove-btn w-6 h-6 text-sm no-print shrink-0" onclick={remove} aria-label="Delete section">×</button>
+      </span>
+    {/snippet}
+    <p class="editable text-sm leading-relaxed whitespace-pre-line" contenteditable="true" {@attach plaintextPaste}
       bind:innerHTML={$cvStore.customSections[index].body}></p>
   </CVSection>
 {/if}

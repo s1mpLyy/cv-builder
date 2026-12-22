@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCvData, serializeCv, toBase64Url, fromBase64Url, textToHtml, htmlToText, readHash, shareLink } from './cvFormat.js';
-import { defaultCv } from '$lib/stores/cvStore.js';
+import { defaultCv } from '#lib/stores/cvStore.js';
 
 const XSS = '<img src=x onerror=alert(1)>';
 
@@ -110,5 +110,14 @@ describe('base64url links', () => {
     const link = shareLink(data, 'https://example.com');
     const { json } = readHash(new URL(link).hash);
     expect(JSON.parse(json)).toEqual(data);
+  });
+});
+
+describe('parseCvData ids', () => {
+  it('keeps every entry when the given ids repeat', () => {
+    const { cv } = parseCvData({ name: 'A', workEntries: [{ id: 1, title: 'A' }, { id: 1, title: 'B' }], languages: ['English', 'French'] });
+    expect(cv.workEntries.map((w) => w.title)).toEqual(['A', 'B']);
+    expect(new Set(cv.workEntries.map((w) => w.id)).size).toBe(2);
+    expect(new Set(cv.languages.map((l) => l.id)).size).toBe(2);
   });
 });

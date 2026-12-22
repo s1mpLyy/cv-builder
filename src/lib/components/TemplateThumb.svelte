@@ -1,22 +1,20 @@
 <script>
   // A schematic miniature of a template, drawn with the given accent.
-  export let template = 'clean';
-  export let accent = '#0b6b48';
-  export let dense = false;
+  let { template = 'clean', accent = '#0b6b48', dense = false } = $props();
 
-  $: side = template === 'classic' || template === 'classicRight';
-  $: band = template === 'header';
-  $: centred = template === 'minimal' || template === 'harvard';
+  let side = $derived(template === 'classic' || template === 'classicRight');
+  let band = $derived(template === 'header');
+  let centred = $derived(template === 'minimal' || template === 'harvard');
   const bars = [100, 92, 60, 0, 96, 84, 90, 48, 0, 88, 70, 94, 0, 80, 96, 56, 0, 90, 64];
 </script>
 
-<span class="thumb" class:row={side} class:reverse={template === 'classicRight'} aria-hidden="true">
-  <span class="head" class:centred style="{side ? `width: 34%; background: ${accent}1f;` : band ? `background: ${accent};` : ''}">
+<span class={['thumb', { row: side, reverse: template === 'classicRight' }]} aria-hidden="true">
+  <span class={['head', { centred }]} style="{side ? `width: 34%; background: ${accent}1f;` : band ? `background: ${accent};` : ''}">
     {#if side}<span class="photo" style="background: {accent};"></span>{/if}
     <span class="name" style="background: {band ? '#fff' : '#15171a'};"></span>
     <span class="sub" style="background: {band ? '#ffffffb0' : accent};"></span>
   </span>
-  <span class="body" class:dense>
+  <span class={['body', { dense }]}>
     <span class="h" style="background: {accent};"></span>
     {#each bars as w}
       {#if w}<span class="l" style="width: {w}%;"></span>{:else}<span class="h gap" style="background: {accent};"></span>{/if}

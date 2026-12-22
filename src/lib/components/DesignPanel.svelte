@@ -1,14 +1,14 @@
 <script>
   // Everything about how the CV looks: template, colour, type and page.
-  import { cvStore } from '$lib/stores/cvStore';
-  import { selectedFont, headingFont } from '$lib/stores/fontStore.js';
-  import { selectedTemplate, TEMPLATES } from '$lib/stores/templateStore.js';
-  import { cvStyle } from '$lib/stores/styleStore.js';
-  import { startOpen } from '$lib/stores/uiStore.js';
-  import { FONTS, FONT_PAIRINGS, fontFamily } from '$lib/config/fonts.js';
-  import { loadFont } from '$lib/utils/fontLoader.js';
-  import { GRADIENT_PRESETS } from '$lib/utils/background.js';
-  import { ACCENTS, applyAccent } from '$lib/utils/colour.js';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import { selectedFont, headingFont } from '#lib/stores/fontStore.js';
+  import { selectedTemplate, TEMPLATES } from '#lib/stores/templateStore.js';
+  import { cvStyle } from '#lib/stores/styleStore.js';
+  import { startOpen } from '#lib/stores/uiStore.js';
+  import { FONTS, FONT_PAIRINGS, fontFamily } from '#lib/config/fonts.js';
+  import { loadFont } from '#lib/utils/fontLoader.js';
+  import { GRADIENT_PRESETS } from '#lib/utils/background.js';
+  import { ACCENTS, applyAccent } from '#lib/utils/colour.js';
   import Icon from './Icon.svelte';
   import Segmented from './Segmented.svelte';
   import TemplateThumb from './TemplateThumb.svelte';
@@ -20,7 +20,7 @@
   ];
 
   // ---- Gradient -----------------------------------------------------------
-  $: gradientOn = $cvStyle.gradient !== 'none';
+  let gradientOn = $derived($cvStyle.gradient !== 'none');
 
   function applyGradient(p) {
     $cvStore.gradientFrom = p.from;
@@ -31,7 +31,7 @@
   const swatchBg = (from, to) => `background: linear-gradient(135deg, ${from}, ${to});`;
 
   // ---- Fonts --------------------------------------------------------------
-  let fontError = null;
+  let fontError = $state(null);
 
   async function setFont(store, id) {
     fontError = null;
@@ -57,13 +57,13 @@
   <div class="panel-row">
     <div class="flex items-center justify-between">
       <span class="panel-label">Template</span>
-      <button class="text-xs font-semibold text-brand-dark underline underline-offset-2 min-h-[28px]" on:click={() => startOpen.set(true)}>Browse all</button>
+      <button class="text-xs font-semibold text-brand-dark underline underline-offset-2 min-h-[28px]" onclick={() => startOpen.set(true)}>Browse all</button>
     </div>
     <div class="grid grid-cols-3 gap-2">
       {#each TEMPLATES as t}
-        {@const on = $selectedTemplate === t.id}
+        {const on = $derived($selectedTemplate === t.id)}
         <button class="flex flex-col gap-1.5 p-1.5 pb-2 rounded-[10px] bg-paper border-2 text-xs font-medium {on ? 'border-brand' : 'border-line hover:border-line-strong'}"
-          on:click={() => selectedTemplate.set(t.id)} aria-pressed={on}>
+          onclick={() => selectedTemplate.set(t.id)} aria-pressed={on}>
           <span class="block rounded-[5px] overflow-hidden border border-black/5"><TemplateThumb template={t.id} accent={$cvStore.headerColor} /></span>
           {t.label}
         </button>
@@ -75,14 +75,14 @@
     <span class="panel-label">Accent colour</span>
     <div class="flex flex-wrap gap-1.5">
       {#each ACCENTS as a}
-        {@const on = $cvStore.headerColor.toLowerCase() === a.color}
+        {const on = $derived($cvStore.headerColor.toLowerCase() === a.color)}
         <button class="w-10 h-10 rounded-full bg-paper border-2 flex items-center justify-center {on ? 'border-brand' : 'border-line hover:border-line-strong'}"
-          on:click={() => applyAccent(a.color)} aria-pressed={on} aria-label={a.name} title={a.name}>
+          onclick={() => applyAccent(a.color)} aria-pressed={on} aria-label={a.name} title={a.name}>
           <span class="w-7 h-7 rounded-full" style="background: {a.color};"></span>
         </button>
       {/each}
       <label class="h-10 px-2.5 rounded-full bg-paper border-2 border-line flex items-center gap-2 text-xs font-medium cursor-pointer" title="Pick any colour">
-        <input type="color" class="swatch" value={$cvStore.headerColor} on:input={(e) => applyAccent(e.currentTarget.value)} />
+        <input type="color" class="swatch" value={$cvStore.headerColor} oninput={(e) => applyAccent(e.currentTarget.value)} />
         Custom
       </label>
     </div>
@@ -92,9 +92,9 @@
     <span class="panel-label">Fonts</span>
     <div class="grid grid-cols-1 gap-1.5">
       {#each FONT_PAIRINGS as p}
-        {@const on = $headingFont === p.heading && $selectedFont === p.body}
+        {const on = $derived($headingFont === p.heading && $selectedFont === p.body)}
         <button class="h-12 px-3.5 rounded-[10px] bg-paper border-2 flex items-center justify-between gap-2 {on ? 'border-brand' : 'border-line hover:border-line-strong'}"
-          aria-pressed={on} on:click={() => applyPairing(p)} on:mouseenter={() => preload(p)} on:focus={() => preload(p)}>
+          aria-pressed={on} onclick={() => applyPairing(p)} onmouseenter={() => preload(p)} onfocus={() => preload(p)}>
           <span class="text-[17px] font-bold truncate" style="font-family: {fontFamily(p.heading)};">{p.label}</span>
           <span class="text-xs text-muted truncate">{FONTS.find((f) => f.id === p.heading)?.label} + {FONTS.find((f) => f.id === p.body)?.label}</span>
         </button>
@@ -103,13 +103,13 @@
     <div class="grid grid-cols-2 gap-2">
       <label class="flex flex-col gap-1">
         <span class="text-xs text-muted">Headings</span>
-        <select class="field px-2" value={$headingFont} on:change={(e) => setFont(headingFont, e.currentTarget.value)}>
+        <select class="field px-2" value={$headingFont} onchange={(e) => setFont(headingFont, e.currentTarget.value)}>
           {#each FONTS as f}<option value={f.id}>{f.label}</option>{/each}
         </select>
       </label>
       <label class="flex flex-col gap-1">
         <span class="text-xs text-muted">Body text</span>
-        <select class="field px-2" value={$selectedFont} on:change={(e) => setFont(selectedFont, e.currentTarget.value)}>
+        <select class="field px-2" value={$selectedFont} onchange={(e) => setFont(selectedFont, e.currentTarget.value)}>
           {#each FONTS as f}<option value={f.id}>{f.label}</option>{/each}
         </select>
       </label>
@@ -154,9 +154,9 @@
         <span class="panel-label">Gradient colours</span>
         <div class="flex flex-wrap gap-1.5">
           {#each GRADIENT_PRESETS as g}
-            {@const on = gradientOn && $cvStore.gradientFrom === g.from && $cvStore.gradientTo === g.to}
+            {const on = $derived(gradientOn && $cvStore.gradientFrom === g.from && $cvStore.gradientTo === g.to)}
             <button class="w-9 h-9 rounded-full border-2 {on ? 'border-brand' : 'border-transparent'}" style="{swatchBg(g.from, g.to)} box-shadow: inset 0 0 0 2px var(--panel);"
-              on:click={() => applyGradient(g)} aria-pressed={on} aria-label="{g.name} gradient" title={g.name}></button>
+              onclick={() => applyGradient(g)} aria-pressed={on} aria-label="{g.name} gradient" title={g.name}></button>
           {/each}
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs font-medium">

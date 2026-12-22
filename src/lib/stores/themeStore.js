@@ -1,5 +1,4 @@
-import { persisted } from "./persisted.js";
-import { browser } from "$app/environment";
+import { persisted, onSavedLoaded } from "./persisted.js";
 
 /** Editor chrome dark mode (does NOT affect the CV preview). */
 export const darkMode = persisted(
@@ -9,8 +8,8 @@ export const darkMode = persisted(
 );
 
 // Reflect the flag onto <html> so Tailwind's `dark:` (class strategy) applies.
-if (browser) {
+onSavedLoaded(() => {
   darkMode.subscribe((on) => {
     document.documentElement.classList.toggle("dark", on);
   });
-}
+});

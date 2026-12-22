@@ -1,8 +1,8 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
+  import { cvStore } from '#lib/stores/cvStore.js';
   import ProjectEntry from './ProjectEntry.svelte';
 
-  $: projects = Array.isArray($cvStore.projects) ? $cvStore.projects : [];
+  let projects = $derived(Array.isArray($cvStore.projects) ? $cvStore.projects : []);
 
   function addProject() {
     $cvStore.projects = [
@@ -26,6 +26,6 @@
   <p class="italic opacity-50 text-center my-5 no-print">No projects yet. Add one below. Empty sections are left out of the PDF.</p>
 {/if}
 
-<button class="add-btn-3d btn w-full mt-3 no-print" on:click={addProject}>
+<button class="add-btn-3d btn w-full mt-3 no-print" onclick={addProject}>
   + Add Project
 </button>

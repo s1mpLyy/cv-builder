@@ -1,18 +1,18 @@
 <script>
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   // Import resume JSON (e.g. written by an AI assistant), and copy the
   // current resume out as JSON or as a link.
-  import { importCv, exportCv, currentShareLink } from '$lib/agent/cvBridge.js';
-  import { aiPrompt } from '$lib/agent/docs.js';
+  import { importCv, exportCv, currentShareLink } from '#lib/agent/cvBridge.js';
+  import { aiPrompt } from '#lib/agent/docs.js';
   import Icon from './Icon.svelte';
 
-  let dialog;
-  let json = '';
-  let error = '';
-  let copied = '';
-  let reading = false;
-  let dragging = false;
-  let fileInput;
+  let dialog = $state();
+  let json = $state('');
+  let error = $state('');
+  let copied = $state('');
+  let reading = $state(false);
+  let dragging = $state(false);
+  let fileInput = $state();
 
   export function open() {
     error = '';
@@ -47,7 +47,7 @@
     }
     reading = true;
     try {
-      const { docxToCvData } = await import('$lib/agent/docxImport.js');
+      const { docxToCvData } = await import('#lib/agent/docxImport.js');
       const result = importCv(await docxToCvData(await file.arrayBuffer()), { source: 'word' });
       if (!result.ok) error = result.error;
       else close();
@@ -60,6 +60,7 @@
   }
 
   function drop(e) {
+    e.preventDefault();
     dragging = false;
     loadWord(e.dataTransfer?.files?.[0]);
   }
@@ -80,15 +81,15 @@
 </script>
 
 <!-- Clicking the backdrop closes the dialog; Esc and the × button do too. -->
-<!-- svelte-ignore a11y-click-events-have-key-events a11y-no-noninteractive-element-interactions -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <dialog
   bind:this={dialog}
   class="no-print w-[min(560px,calc(100vw-24px))] rounded-2xl p-0 border border-line shadow-[0_24px_64px_rgba(21,23,26,.3)] bg-paper text-ink backdrop:bg-black/40"
   aria-labelledby="import-title"
-  on:click={(e) => e.target === dialog && close()}
-  on:dragover|preventDefault={() => (dragging = true)}
-  on:dragleave={(e) => e.target === dialog && (dragging = false)}
-  on:drop|preventDefault={drop}
+  onclick={(e) => e.target === dialog && close()}
+  ondragover={(e) => { e.preventDefault(); dragging = true; }}
+  ondragleave={(e) => e.target === dialog && (dragging = false)}
+  ondrop={drop}
 >
   <div class="p-5 flex flex-col gap-5">
     <div class="flex items-start justify-between gap-3">
@@ -96,7 +97,7 @@
         <h2 id="import-title" class="font-display text-2xl font-extrabold tracking-[-0.02em]">Import your resume</h2>
         <p class="text-[13px] text-muted mt-0.5">Start from your Word file, or paste resume data in JSON from an AI assistant.</p>
       </div>
-      <button class="btn btn-ghost w-10 h-10 px-0 shrink-0" on:click={close} aria-label="Close">×</button>
+      <button class="btn btn-ghost w-10 h-10 px-0 shrink-0" onclick={close} aria-label="Close">×</button>
     </div>
 
     <div
@@ -112,9 +113,9 @@
         type="file"
         accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         class="sr-only"
-        on:change={(e) => loadWord(e.currentTarget.files?.[0])}
+        onchange={(e) => loadWord(e.currentTarget.files?.[0])}
       />
-      <button class="btn btn-primary h-10 text-sm font-semibold" on:click={() => fileInput.click()} disabled={reading}>
+      <button class="btn btn-primary h-10 text-sm font-semibold" onclick={() => fileInput.click()} disabled={reading}>
         {reading ? 'Reading…' : 'Choose Word file'}
       </button>
     </div>
@@ -124,8 +125,8 @@
       <div class="flex flex-col gap-2">
         <span><strong>Let an AI write it.</strong> Copy this prompt into your AI assistant, add your details or old resume, then paste its JSON answer below.</span>
         <span class="flex flex-wrap items-center gap-2">
-          <button class="btn btn-quiet h-9 text-[13px]" on:click={() => copy('prompt')}>{copied === 'prompt' ? 'Copied' : 'Copy AI prompt'}</button>
-          <a href="{base}/ai" class="text-brand-dark underline underline-offset-2">How it works</a>
+          <button class="btn btn-quiet h-9 text-[13px]" onclick={() => copy('prompt')}>{copied === 'prompt' ? 'Copied' : 'Copy AI prompt'}</button>
+          <a href={resolve('/ai')} class="text-brand-dark underline underline-offset-2">How it works</a>
         </span>
       </div>
     </div>
@@ -145,10 +146,10 @@
 
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap gap-2">
-        <button class="btn btn-quiet h-10 text-[13px]" on:click={() => copy('json')}>{copied === 'json' ? 'Copied' : 'Copy current as JSON'}</button>
-        <button class="btn btn-quiet h-10 text-[13px]" on:click={() => copy('link')}>{copied === 'link' ? 'Copied' : 'Copy link to this CV'}</button>
+        <button class="btn btn-quiet h-10 text-[13px]" onclick={() => copy('json')}>{copied === 'json' ? 'Copied' : 'Copy current as JSON'}</button>
+        <button class="btn btn-quiet h-10 text-[13px]" onclick={() => copy('link')}>{copied === 'link' ? 'Copied' : 'Copy link to this CV'}</button>
       </div>
-      <button id="cv-import-load" class="btn btn-primary h-10 text-sm font-semibold" on:click={load} disabled={!json.trim()}>Load resume</button>
+      <button id="cv-import-load" class="btn btn-primary h-10 text-sm font-semibold" onclick={load} disabled={!json.trim()}>Load resume</button>
     </div>
     <p class="text-xs text-muted -mt-2">Loading replaces the resume on the page. You can undo it right after.</p>
   </div>

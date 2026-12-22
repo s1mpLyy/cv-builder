@@ -1,20 +1,19 @@
 <script>
-  import { base } from '$app/paths';
+  import { resolve } from '$app/paths';
   // The start screen: three ways in, and a gallery of starting designs.
   // Picking a design never changes what the CV says.
-  import { createEventDispatcher } from 'svelte';
-  import { resetCv, clearCv } from '$lib/stores/cvStore';
-  import { selectedTemplate, PRESETS } from '$lib/stores/templateStore.js';
-  import { cvStyle, defaultStyle } from '$lib/stores/styleStore.js';
-  import { started, startOpen } from '$lib/stores/uiStore.js';
-  import { applyAccent } from '$lib/utils/colour.js';
-  import { selectedFont, headingFont } from '$lib/stores/fontStore.js';
-  import { loadFont } from '$lib/utils/fontLoader.js';
+  import { resetCv, clearCv } from '#lib/stores/cvStore.js';
+  import { selectedTemplate, PRESETS } from '#lib/stores/templateStore.js';
+  import { cvStyle, defaultStyle } from '#lib/stores/styleStore.js';
+  import { started, startOpen } from '#lib/stores/uiStore.js';
+  import { applyAccent } from '#lib/utils/colour.js';
+  import { selectedFont, headingFont } from '#lib/stores/fontStore.js';
+  import { loadFont } from '#lib/utils/fontLoader.js';
   import Icon from './Icon.svelte';
   import Logo from './Logo.svelte';
   import TemplateThumb from './TemplateThumb.svelte';
 
-  const dispatch = createEventDispatcher();
+  let { onimport } = $props();
 
   const filters = [
     { id: 'all', label: 'All' },
@@ -23,8 +22,8 @@
     { id: 'columns', label: 'Two columns', ids: ['sidebar', 'sidebarRight'] },
     { id: 'ats', label: 'Easy for hiring software to read', ids: ['harvard', 'clean', 'centred', 'compact', 'band'] },
   ];
-  let filter = filters[0];
-  $: shown = PRESETS.filter((p) => !filter.ids || filter.ids.includes(p.id));
+  let filter = $state.raw(filters[0]); // raw: compared with === below
+  let shown = $derived(PRESETS.filter((p) => !filter.ids || filter.ids.includes(p.id)));
 
   function enter() {
     started.set(true);
@@ -66,7 +65,7 @@
     <span class="flex-1"></span>
     <span class="hidden sm:inline text-[13px] text-muted">Free. No sign-up. Your CV stays on your device.</span>
     {#if $started}
-      <button class="btn btn-quiet" on:click={enter}><Icon name="back" size={16} /> Back to my CV</button>
+      <button class="btn btn-quiet" onclick={enter}><Icon name="back" size={16} /> Back to my CV</button>
     {/if}
   </header>
 
@@ -77,14 +76,14 @@
         <p class="text-[17px] leading-normal text-muted max-w-[620px]">Pick a starting point. You edit straight on the page, and the PDF you download is exactly what you see.</p>
       </div>
       <div class="flex-[1_1_300px] flex flex-col gap-2">
-        <button class="btn btn-primary h-14 px-[18px] justify-between text-[15px] rounded-xl" on:click={example}>
+        <button class="btn btn-primary h-14 px-[18px] justify-between text-[15px] rounded-xl" onclick={example}>
           Start from the example CV <Icon name="arrow" size={18} />
         </button>
         <div class="grid grid-cols-2 gap-2">
-          <button class="btn btn-quiet h-[52px] rounded-xl" on:click={blank}>Start blank</button>
-          <button class="btn btn-quiet h-[52px] rounded-xl" on:click={() => { enter(); dispatch('import'); }}>Import a CV file</button>
+          <button class="btn btn-quiet h-[52px] rounded-xl" onclick={blank}>Start blank</button>
+          <button class="btn btn-quiet h-[52px] rounded-xl" onclick={() => { enter(); onimport(); }}>Import a CV file</button>
         </div>
-        <p class="text-[13px] text-muted leading-snug">Using ChatGPT or Claude? <a href="{base}/ai" class="font-semibold text-brand-dark underline underline-offset-2">Let it fill in your CV</a> and open the result here.</p>
+        <p class="text-[13px] text-muted leading-snug">Using ChatGPT or Claude? <a href={resolve('/ai')} class="font-semibold text-brand-dark underline underline-offset-2">Let it fill in your CV</a> and open the result here.</p>
       </div>
     </div>
 
@@ -93,13 +92,13 @@
         <h2 class="font-display text-xl font-bold mr-3">Templates</h2>
         {#each filters as f}
           <button class="h-11 px-4 rounded-full text-sm font-medium border {filter === f ? 'bg-ink text-paper border-ink' : 'border-line-strong hover:bg-paper'}"
-            aria-pressed={filter === f} on:click={() => (filter = f)}>{f.label}</button>
+            aria-pressed={filter === f} onclick={() => (filter = f)}>{f.label}</button>
         {/each}
       </div>
 
       <div class="grid gap-5" style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));">
         {#each shown as p (p.id)}
-          <button class="group flex flex-col gap-2.5 text-left" on:click={() => pick(p)}>
+          <button class="group flex flex-col gap-2.5 text-left" onclick={() => pick(p)}>
             <span class="block w-full rounded-md overflow-hidden shadow-[0_1px_2px_rgba(21,23,26,.08),0_8px_20px_rgba(21,23,26,.08)] ring-2 ring-transparent group-hover:ring-brand transition-shadow">
               <TemplateThumb template={p.template} accent={p.accent} dense={p.id === 'compact'} />
             </span>

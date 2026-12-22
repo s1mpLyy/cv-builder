@@ -1,4 +1,4 @@
-import { cvStore } from '$lib/stores/cvStore';
+import { cvStore } from '#lib/stores/cvStore.js';
 
 export const ACCENTS = [
   { name: 'Green', color: '#0b6b48' },

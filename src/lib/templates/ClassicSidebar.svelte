@@ -1,13 +1,13 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
-  import ProfilePhoto from '$lib/components/ProfilePhoto.svelte';
-  import NameTitle from '$lib/components/NameTitle.svelte';
-  import ContactList from '$lib/components/ContactList.svelte';
-  import CVSection from '$lib/components/CVSection.svelte';
-  import MainSections from '$lib/components/MainSections.svelte';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import ProfilePhoto from '#lib/components/ProfilePhoto.svelte';
+  import NameTitle from '#lib/components/NameTitle.svelte';
+  import ContactList from '#lib/components/ContactList.svelte';
+  import CVSection from '#lib/components/CVSection.svelte';
+  import MainSections from '#lib/components/MainSections.svelte';
 
-  // Put the sidebar on the right instead of the left.
-  export let reverse = false;
+  // reverse: put the sidebar on the right instead of the left.
+  let { reverse = false } = $props();
 
   // Sections drawn in the sidebar rather than the main column.
   const SIDEBAR = ['skills', 'languages'];

@@ -1,22 +1,15 @@
 <script>
   // Renders the CV's sections in the user's chosen order, skipping hidden
   // ones and any the template draws elsewhere (e.g. a sidebar).
-  import { cvStore } from '$lib/stores/cvStore';
+  import { cvStore } from '#lib/stores/cvStore.js';
   import SectionBlock from './SectionBlock.svelte';
 
-  export let exclude = [];
-  // Set the short sections that end the CV side by side in columns, as
-  // full-width templates did before sections became reorderable.
-  export let gridTail = false;
+  // gridTail: set the short sections that end the CV side by side in columns,
+  // as full-width templates did before sections became reorderable.
+  let { exclude = [], gridTail = false } = $props();
 
   const SHORT = ['skills', 'languages', 'certifications'];
 
-  $: ids = $cvStore.sectionOrder.filter(
-    (id) => !exclude.includes(id) && !$cvStore.hiddenSections.includes(id)
-  );
-  $: tailStart = gridTail ? trailingShort(ids) : ids.length;
-  $: head = ids.slice(0, tailStart);
-  $: tail = ids.slice(tailStart);
 
   function trailingShort(list) {
     let i = list.length;
@@ -24,6 +17,12 @@
     // A single trailing section gains nothing from columns.
     return list.length - i >= 2 ? i : list.length;
   }
+  let ids = $derived($cvStore.sectionOrder.filter(
+    (id) => !exclude.includes(id) && !$cvStore.hiddenSections.includes(id)
+  ));
+  let tailStart = $derived(gridTail ? trailingShort(ids) : ids.length);
+  let head = $derived(ids.slice(0, tailStart));
+  let tail = $derived(ids.slice(tailStart));
 </script>
 
 {#each head as id (id)}

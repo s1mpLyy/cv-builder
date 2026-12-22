@@ -1,4 +1,4 @@
-import { llmsTxt } from '$lib/agent/docs.js';
+import { llmsTxt } from '#lib/agent/docs.js';
 
 export const prerender = true;
 

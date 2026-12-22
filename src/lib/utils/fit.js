@@ -2,8 +2,8 @@
 // options until it fits on one page.
 import { get } from 'svelte/store';
 import { tick } from 'svelte';
-import { cvStyle } from '$lib/stores/styleStore.js';
-import { pageFit, showToast } from '$lib/stores/uiStore.js';
+import { cvStyle } from '#lib/stores/styleStore.js';
+import { pageFit, showToast } from '#lib/stores/uiStore.js';
 
 /** Natural content height of #cv relative to one page (1 = exactly full). */
 export function measureFit() {

@@ -1,7 +1,9 @@
 <script>
   import '../app.css';
   import { onMount } from 'svelte';
-  
+
+  let { children } = $props();
+
   // Performance optimization: preload critical resources
   onMount(() => {
     // Preload fonts for better performance
@@ -29,7 +31,7 @@
 </script>
 
 <main>
-  <slot />
+  {@render children?.()}
 </main>
 
 <style>
