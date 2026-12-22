@@ -1,6 +1,6 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
-  import { plaintextPaste } from '$lib/actions/plaintextPaste.js';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import { plaintextPaste } from '#lib/actions/plaintextPaste.js';
 
   function addLanguage() {
     $cvStore.languages = [
@@ -17,18 +17,18 @@
   {#each $cvStore.languages as language, index (language.id)}
     <li class="flex items-center justify-between text-sm">
       <span class="flex items-center flex-1 min-w-0">
-        <span class="editable" contenteditable="true" use:plaintextPaste
+        <span class="editable" contenteditable="true" {@attach plaintextPaste}
           bind:innerHTML={language.name}
-          on:blur={(e) => { $cvStore.languages[index].name = e.target.innerHTML; }}></span>
+          onblur={(e) => { $cvStore.languages[index].name = e.target.innerHTML; }}></span>
         <span class="mx-2 opacity-40">—</span>
-        <span class="editable italic opacity-80" contenteditable="true" use:plaintextPaste
+        <span class="editable italic opacity-80" contenteditable="true" {@attach plaintextPaste}
           bind:innerHTML={language.proficiency}
-          on:blur={(e) => { $cvStore.languages[index].proficiency = e.target.innerHTML; }}></span>
+          onblur={(e) => { $cvStore.languages[index].proficiency = e.target.innerHTML; }}></span>
       </span>
-      <button class="remove-btn w-5 h-5 text-xs ml-2 no-print" on:click={() => removeLanguage(index)} aria-label="Remove language">×</button>
+      <button class="remove-btn w-5 h-5 text-xs ml-2 no-print" onclick={() => removeLanguage(index)} aria-label="Remove language">×</button>
     </li>
   {/each}
 </ul>
-<button class="add-btn-3d btn text-sm py-1.5 mt-2 no-print w-full" on:click={addLanguage}>
+<button class="add-btn-3d btn text-sm py-1.5 mt-2 no-print w-full" onclick={addLanguage}>
   + Add Language
 </button>

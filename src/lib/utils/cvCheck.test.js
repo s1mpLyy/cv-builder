@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { checkCv } from './cvCheck.js';
-import { defaultCv, blankCv } from '$lib/stores/cvStore.js';
+import { defaultCv, blankCv } from '#lib/stores/cvStore.js';
 
 const ONE_PAGE = { ratio: 0.9, pages: 1 };
 const byId = (results) => Object.fromEntries(results.map((r) => [r.id, r]));

@@ -2,7 +2,7 @@
   // The CV Generator mark: a sheet of paper on a dark tile, two indigo lines
   // of text. Pure SVG so it stays crisp; fixed colours so it reads the same
   // in light and dark mode.
-  export let size = 32;
+  let { size = 32 } = $props();
 </script>
 
 <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false" class="shrink-0">

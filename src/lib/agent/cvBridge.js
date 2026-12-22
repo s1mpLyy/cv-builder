@@ -3,11 +3,11 @@
 // `window.cvGenerator` for agents that script the browser.
 
 import { get, writable } from "svelte/store";
-import { cvStore, normalizeCv } from "$lib/stores/cvStore.js";
-import { cvStyle } from "$lib/stores/styleStore.js";
-import { selectedTemplate } from "$lib/stores/templateStore.js";
-import { selectedFont, headingFont } from "$lib/stores/fontStore.js";
-import { loadFont } from "$lib/utils/fontLoader.js";
+import { cvStore, normalizeCv } from "#lib/stores/cvStore.js";
+import { cvStyle } from "#lib/stores/styleStore.js";
+import { selectedTemplate } from "#lib/stores/templateStore.js";
+import { selectedFont, headingFont } from "#lib/stores/fontStore.js";
+import { loadFont } from "#lib/utils/fontLoader.js";
 import { parseCvData, serializeCv, shareLink, readHash, FORMAT_VERSION } from "./cvFormat.js";
 import { cvSchema } from "./docs.js";
 

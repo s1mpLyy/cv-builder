@@ -1,4 +1,4 @@
-import { cvSchema } from '$lib/agent/docs.js';
+import { cvSchema } from '#lib/agent/docs.js';
 
 export const prerender = true;
 

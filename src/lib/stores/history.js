@@ -1,5 +1,5 @@
 import { writable, get } from "svelte/store";
-import { browser } from "$app/environment";
+import { onSavedLoaded } from "./persisted.js";
 
 /**
  * Undo/redo for a store, by snapshot. Changes are grouped: a snapshot is
@@ -15,7 +15,8 @@ export function withHistory(store, { limit = 100, settleMs = 600 } = {}) {
   const state = writable({ canUndo: false, canRedo: false });
   const sync = () => state.set({ canUndo: past.length > 0, canRedo: future.length > 0 });
 
-  if (browser) {
+  onSavedLoaded(() => {
+    current = JSON.stringify(get(store));
     store.subscribe((value) => {
       if (applying) return;
       clearTimeout(timer);
@@ -29,7 +30,7 @@ export function withHistory(store, { limit = 100, settleMs = 600 } = {}) {
         sync();
       }, settleMs);
     });
-  }
+  });
 
   function apply(snapshot) {
     applying = true;

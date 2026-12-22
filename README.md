@@ -29,7 +29,7 @@ print-ready PDF. No sign-up, no server, and your data never leaves your device.
 
 ## Quick start
 
-You need Node.js 18 or newer.
+You need Node.js 22.17 or newer.
 
 ```bash
 git clone https://github.com/s1mpLyy/cv-builder.git
@@ -51,8 +51,8 @@ To build for a sub-path (like GitHub Pages), set `BASE_PATH`, e.g.
 
 ## Tech stack
 
-[SvelteKit 1](https://kit.svelte.dev) with Svelte 4, [Tailwind CSS 3](https://tailwindcss.com),
-Vite 4, and `@sveltejs/adapter-static`. Every page is prerendered to static HTML;
+[SvelteKit 3](https://svelte.dev/docs/kit) with Svelte 5, [Tailwind CSS 3](https://tailwindcss.com),
+Vite 8, and `@sveltejs/adapter-static`. Every page is prerendered to static HTML;
 there is no backend.
 
 ## Project structure

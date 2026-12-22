@@ -2,10 +2,10 @@
 // it can't drift: served as /llms.txt, /cv-schema.json and /example-cv.json,
 // shown on /ai, and copied by the editor's "Copy AI prompt" button.
 
-import { BUILTIN_SECTIONS } from "$lib/stores/cvStore.js";
-import { STYLE_OPTIONS } from "$lib/stores/styleStore.js";
-import { TEMPLATES } from "$lib/stores/templateStore.js";
-import { FONTS } from "$lib/config/fonts.js";
+import { BUILTIN_SECTIONS } from "#lib/stores/cvStore.js";
+import { STYLE_OPTIONS } from "#lib/stores/styleStore.js";
+import { TEMPLATES } from "#lib/stores/templateStore.js";
+import { FONTS } from "#lib/config/fonts.js";
 import { FORMAT_VERSION, SITE, shareLink } from "./cvFormat.js";
 
 export const exampleCv = {

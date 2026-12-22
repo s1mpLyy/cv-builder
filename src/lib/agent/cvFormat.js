@@ -9,10 +9,10 @@
 // before it reaches the contenteditable fields, which render with
 // bind:innerHTML.
 
-import { BUILTIN_SECTIONS } from "$lib/stores/cvStore.js";
-import { STYLE_OPTIONS } from "$lib/stores/styleStore.js";
-import { TEMPLATES } from "$lib/stores/templateStore.js";
-import { FONT_IDS } from "$lib/config/fonts.js";
+import { BUILTIN_SECTIONS } from "#lib/stores/cvStore.js";
+import { STYLE_OPTIONS } from "#lib/stores/styleStore.js";
+import { TEMPLATES } from "#lib/stores/templateStore.js";
+import { FONT_IDS } from "#lib/config/fonts.js";
 
 export const FORMAT_VERSION = 1;
 export const SITE = "https://s1mplyy.github.io/cv-builder";

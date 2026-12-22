@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseCvData, serializeCv, toBase64Url, fromBase64Url, textToHtml, htmlToText, readHash, shareLink } from './cvFormat.js';
-import { defaultCv } from '$lib/stores/cvStore.js';
+import { defaultCv } from '#lib/stores/cvStore.js';
 
 const XSS = '<img src=x onerror=alert(1)>';
 

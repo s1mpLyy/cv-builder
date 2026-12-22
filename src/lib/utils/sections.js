@@ -1,4 +1,4 @@
-import { BUILTIN_SECTIONS } from '$lib/stores/cvStore';
+import { BUILTIN_SECTIONS } from '#lib/stores/cvStore.js';
 
 // Stored HTML to the plain text shown in the outline. The label is rendered as
 // text (Svelte escapes it), so this only has to read well: drop tags, then

@@ -9,13 +9,7 @@ updates:
       minor-and-patch:
         update-types: ["minor", "patch"]
     ignore:
-      # The project stays on Svelte 4 / SvelteKit 1 / Vite 4 on purpose.
-      - dependency-name: "svelte"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@sveltejs/*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "vite"
-        update-types: ["version-update:semver-major"]
+      # Tailwind 4 needs its own migration.
       - dependency-name: "tailwindcss"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions

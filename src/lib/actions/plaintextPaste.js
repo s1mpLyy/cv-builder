@@ -1,9 +1,9 @@
 /**
- * Svelte action for contenteditable elements: forces pasted content to be
+ * Svelte attachment for contenteditable elements: forces pasted content to be
  * inserted as plain text. Without this, `bind:innerHTML` would accept arbitrary
  * pasted markup/scripts — an XSS surface.
  *
- * Usage: <p contenteditable use:plaintextPaste bind:innerHTML={...} />
+ * Usage: <p contenteditable {@attach plaintextPaste} bind:innerHTML={...} />
  */
 export function plaintextPaste(node) {
   function onPaste(event) {
@@ -15,9 +15,5 @@ export function plaintextPaste(node) {
   }
 
   node.addEventListener("paste", onPaste);
-  return {
-    destroy() {
-      node.removeEventListener("paste", onPaste);
-    },
-  };
+  return () => node.removeEventListener("paste", onPaste);
 }

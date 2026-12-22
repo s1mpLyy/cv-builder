@@ -1,18 +1,18 @@
 <script>
   // The CV check: what to fix first, then what already passes.
-  import { cvStore } from '$lib/stores/cvStore';
-  import { pageFit, finishOpen, mobilePanel } from '$lib/stores/uiStore.js';
-  import { checkCv } from '$lib/utils/cvCheck.js';
-  import { showOnPage } from '$lib/utils/sections.js';
-  import { fitToOnePage } from '$lib/utils/fit.js';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import { pageFit, finishOpen, mobilePanel } from '#lib/stores/uiStore.js';
+  import { checkCv } from '#lib/utils/cvCheck.js';
+  import { showOnPage } from '#lib/utils/sections.js';
+  import { fitToOnePage } from '#lib/utils/fit.js';
   import Icon from './Icon.svelte';
 
-  // Show the detail line under each item (the roomy version on the sheet).
-  export let detailed = false;
+  // detailed: show the detail line under each item (the roomy version on the sheet).
+  let { detailed = false } = $props();
 
-  $: checks = checkCv($cvStore, $pageFit);
-  $: todo = checks.filter((c) => !c.ok);
-  $: passed = checks.filter((c) => c.ok);
+  let checks = $derived(checkCv($cvStore, $pageFit));
+  let todo = $derived(checks.filter((c) => !c.ok));
+  let passed = $derived(checks.filter((c) => c.ok));
 
   function show(check) {
     // Get the phone panels out of the way so the page is visible.
@@ -38,9 +38,9 @@
         <p class="font-semibold">{c.title}</p>
         <p class="text-muted mt-0.5">{c.detail}</p>
         {#if c.id === 'length'}
-          <button class="link" on:click={fitToOnePage}>Fit to one page</button>
+          <button class="link" onclick={fitToOnePage}>Fit to one page</button>
         {:else}
-          <button class="link" on:click={() => show(c)}>Show me</button>
+          <button class="link" onclick={() => show(c)}>Show me</button>
         {/if}
       </div>
     </div>

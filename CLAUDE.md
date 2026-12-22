@@ -12,11 +12,16 @@ accounts — everything runs client-side.
 
 ## Stack
 
-- **SvelteKit 1.x** + **Svelte 4** (option/store API — `export let`, `$:`,
-  `$store` auto-subscription). **Not** Svelte 5 runes.
+- **SvelteKit 3** + **Svelte 5** in runes mode (`$props`, `$state`, `$derived`,
+  `$effect`, snippets, `onclick`). Shared state still lives in Svelte stores,
+  read with `$store`. Don't add Svelte 4 syntax (`export let`, `$:`, `on:click`,
+  `<slot>`, `use:`).
+- Imports from `src/lib` use `#lib/...` with the file extension (the `imports`
+  field in `package.json`); `$lib` no longer exists in SvelteKit 3.
+- SvelteKit is configured in `vite.config.js`; there is no `svelte.config.js`.
 - **TailwindCSS 3** (config in `tailwind.config.js`, custom component classes
   in `src/app.css`).
-- **Vite 4**, `@sveltejs/adapter-static` (every page prerendered to static HTML; there is no server code). Do not switch back to adapter-auto: it pulls in adapter-vercel@3, which fails on current Node.
+- **Vite 8**, `@sveltejs/adapter-static` (every page prerendered to static HTML; there is no server code). Do not switch to adapter-auto: the site needs no server adapter.
 - Package manager: npm.
 
 ## Commands
@@ -24,12 +29,12 @@ accounts — everything runs client-side.
 - `npm run dev` — start the Vite dev server.
 - `npm run build` — production build.
 - `npm run preview` — preview the production build.
-- `BASE_PATH=/cv-builder npm run build` — build for a sub-path (GitHub Pages does this in `.github/workflows/pages.yml`). Links to app routes must use `{base}` from `$app/paths`, and static assets in `app.html` use `%sveltekit.assets%`.
+- `BASE_PATH=/cv-builder npm run build` — build for a sub-path (GitHub Pages does this in `.github/workflows/pages.yml`). Links to app routes must use `resolve()` from `$app/paths`, and static assets in `app.html` use `%sveltekit.assets%`.
 - `npm run deploy` — build and deploy to Cloudflare (Workers static assets,
   config in `wrangler.jsonc`; needs `wrangler login` or `CLOUDFLARE_API_TOKEN`).
 
 - `npm test` — run the Vitest unit tests (`*.test.js` next to the code; CI runs
-  them). They cover pure logic only: `cvCheck.js`, `agent/cvFormat.js` and
+  them). They cover pure logic only: `cvStore.js`, `cvCheck.js`, `agent/cvFormat.js` and
   `agent/docxImport.js` (fixtures in `agent/fixtures/`).
 
 There is no linter configured. UI changes are verified manually in the browser.
@@ -122,7 +127,11 @@ There is no linter configured. UI changes are verified manually in the browser.
   breakpoints (`sm:`/`md:`), and no ancestor of `#cv` may be positioned,
   because print places `#cv` absolutely at the top of the page.
 
-- The repo is on Svelte 4 deliberately. Do not "upgrade" to Svelte 5 / SvelteKit
-  2 as part of unrelated work — it's a large migration with no user benefit.
+- Saved data is loaded after the page mounts, not when the stores are created:
+  the first render has to match the prerendered HTML or hydration fails. Every
+  page calls `loadSaved()` (`stores/persisted.js`) first in `onMount`; code that
+  needs the saved data at start-up goes in `onSavedLoaded()`.
+- CV entries are edited through `updateEntry()` in `cvStore.js`. Mutating an
+  `entry` prop doesn't notify the store, so the edit would not be saved.
 - `cvStore` data is persisted to `localStorage`; hydration is guarded against
   malformed/old shapes and falls back to defaults.

@@ -15,7 +15,7 @@ you spend time on it.
 ## Development setup
 
 1. [Fork](https://github.com/s1mpLyy/cv-builder/fork) the repository and clone your fork.
-2. Install dependencies with `npm ci` (Node.js 18+).
+2. Install dependencies with `npm ci` (Node.js 22.17+).
 3. Run `npm run dev` and open http://localhost:5173.
 4. Create a branch: `git checkout -b fix/short-description`.
 
@@ -27,7 +27,7 @@ you spend time on it.
   - **PDF export is the core feature.** It uses print CSS; keep it template-agnostic.
   - Inline editing uses `contenteditable`; always sanitise pasted content.
   - When you add a CV field, template, font or style option, add it to `src/lib/agent/cvFormat.js` too.
-- The project stays on Svelte 4 / SvelteKit 1. Please don't upgrade them as part of an unrelated change.
+- The project uses Svelte 5 runes (`$props`, `$state`, `$derived`). Please don't add Svelte 4 syntax (`export let`, `$:`, `on:click`).
 - Prefer Tailwind utilities; shared styles live in `src/app.css`.
 
 ## Before you open a pull request

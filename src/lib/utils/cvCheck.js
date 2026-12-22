@@ -1,7 +1,7 @@
 // Rule-based checks on the CV's content. Everything runs in the browser:
 // no text leaves the device. Each check returns
 // `{ id, ok, title, detail, section }`; `section` is where "Show me" scrolls.
-import { blankCv } from '$lib/stores/cvStore';
+import { blankCv } from '#lib/stores/cvStore.js';
 
 const text = (s) =>
   String(s ?? '')

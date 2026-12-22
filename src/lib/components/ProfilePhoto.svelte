@@ -1,10 +1,11 @@
 <script>
-  import { cvStore } from '$lib/stores/cvStore';
-  import { cvStyle } from '$lib/stores/styleStore.js';
+  import { cvStore } from '#lib/stores/cvStore.js';
+  import { cvStyle } from '#lib/stores/styleStore.js';
 
-  export let size = 144; // px
+  // size in px
+  let { size = 144 } = $props();
 
-  let fileInput;
+  let fileInput = $state();
 
   function handleUpload(event) {
     const file = event.target.files[0];
@@ -17,18 +18,18 @@
 
   function trigger() { fileInput.click(); }
 
-  $: radius = { circle: '50%', rounded: '18%', square: '4px' }[$cvStyle.photo] || '50%';
+  let radius = $derived({ circle: '50%', rounded: '18%', square: '4px' }[$cvStyle.photo] || '50%');
 </script>
 
 {#if $cvStyle.photo !== 'none'}
 <div
   class="overflow-hidden cursor-pointer ring-4 ring-white/70 shadow-md group relative shrink-0"
   style="width: {size}px; height: {size}px; border-radius: {radius};"
-  on:click={trigger}
+  onclick={trigger}
   role="button"
   tabindex="0"
   aria-label="Upload profile photo"
-  on:keydown={(e) => e.key === 'Enter' && trigger()}
+  onkeydown={(e) => e.key === 'Enter' && trigger()}
 >
   {#if $cvStore.profileImage}
     <img src={$cvStore.profileImage} alt="Profile" class="w-full h-full object-cover" />
@@ -49,7 +50,7 @@
     bind:this={fileInput}
     type="file"
     accept="image/*"
-    on:change={handleUpload}
+    onchange={handleUpload}
     class="hidden"
     aria-label="Upload profile picture"
   />

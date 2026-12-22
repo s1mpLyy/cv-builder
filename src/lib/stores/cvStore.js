@@ -221,8 +221,7 @@ export function normalizeCv(cv) {
   return { ...cv, tools, customSections, sectionOrder: order, hiddenSections: hidden };
 }
 
-export const cvStore = persisted(STORAGE_KEY, defaultCv, isValidCv);
-cvStore.update(normalizeCv);
+export const cvStore = persisted(STORAGE_KEY, defaultCv, isValidCv, normalizeCv);
 
 /** Restore the example CV and clear saved data. */
 export function resetCv() {
@@ -240,6 +239,14 @@ export function clearCv() {
     for (const key of Object.keys(colours)) keep[key] = cv[key] ?? colours[key];
     return { ...structuredClone(blankCv), ...keep };
   });
+}
+
+/** Change one field of one entry, e.g. `updateEntry("workEntries", id, "title", html)`. */
+export function updateEntry(list, id, field, value) {
+  cvStore.update((cv) => ({
+    ...cv,
+    [list]: cv[list].map((entry) => (entry.id === id ? { ...entry, [field]: value } : entry)),
+  }));
 }
 
 /** Undo/redo for CV content. */

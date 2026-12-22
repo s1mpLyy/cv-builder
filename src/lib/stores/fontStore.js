@@ -1,5 +1,5 @@
 import { persisted } from "./persisted.js";
-import { FONT_IDS } from "$lib/config/fonts.js";
+import { FONT_IDS } from "#lib/config/fonts.js";
 
 const valid = (v) => typeof v === "string" && FONT_IDS.includes(v);
 

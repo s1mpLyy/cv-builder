@@ -1,15 +1,14 @@
 <script>
   // Floating tools for one CV entry: move, duplicate, delete. Shown when the
   // entry is hovered or being edited (on touch screens: while editing it).
-  import { cvStore } from '$lib/stores/cvStore';
+  import { cvStore } from '#lib/stores/cvStore.js';
   import Icon from './Icon.svelte';
 
-  export let list; // key of the array in cvStore, e.g. 'workEntries'
-  export let id;
-  export let label = 'entry';
+  // list: key of the array in cvStore, e.g. 'workEntries'
+  let { list, id, label = 'entry' } = $props();
 
-  $: items = $cvStore[list] || [];
-  $: index = items.findIndex((item) => item.id === id);
+  let items = $derived($cvStore[list] || []);
+  let index = $derived(items.findIndex((item) => item.id === id));
 
   function move(delta) {
     const j = index + delta;
@@ -32,10 +31,10 @@
 </script>
 
 <div class="entry-tools no-print" role="group" aria-label="{label} tools">
-  <button on:click={() => move(-1)} disabled={index <= 0} aria-label="Move {label} up" title="Move up"><Icon name="up" size={14} /></button>
-  <button on:click={() => move(1)} disabled={index === items.length - 1} aria-label="Move {label} down" title="Move down"><Icon name="down" size={14} /></button>
-  <button on:click={duplicate} aria-label="Duplicate {label}" title="Duplicate"><Icon name="copy" size={14} /></button>
-  <button class="danger" on:click={remove} aria-label="Remove {label}" title="Remove"><Icon name="trash" size={14} /></button>
+  <button onclick={() => move(-1)} disabled={index <= 0} aria-label="Move {label} up" title="Move up"><Icon name="up" size={14} /></button>
+  <button onclick={() => move(1)} disabled={index === items.length - 1} aria-label="Move {label} down" title="Move down"><Icon name="down" size={14} /></button>
+  <button onclick={duplicate} aria-label="Duplicate {label}" title="Duplicate"><Icon name="copy" size={14} /></button>
+  <button class="danger" onclick={remove} aria-label="Remove {label}" title="Remove"><Icon name="trash" size={14} /></button>
 </div>
 
 <style>

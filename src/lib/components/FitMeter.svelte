@@ -1,11 +1,11 @@
 <script>
   // How full the page is, and how many pages the CV runs to.
-  import { pageFit } from '$lib/stores/uiStore.js';
+  import { pageFit } from '#lib/stores/uiStore.js';
 
-  $: pages = $pageFit.pages;
-  $: pct = Math.round($pageFit.ratio * 100);
-  $: over = pages > 1;
-  $: onLast = Math.round(($pageFit.ratio - (pages - 1)) * 100);
+  let pages = $derived($pageFit.pages);
+  let pct = $derived(Math.round($pageFit.ratio * 100));
+  let over = $derived(pages > 1);
+  let onLast = $derived(Math.round(($pageFit.ratio - (pages - 1)) * 100));
 </script>
 
 <div class="flex items-center gap-2.5 whitespace-nowrap text-[13px]" role="status" aria-label="Page length">

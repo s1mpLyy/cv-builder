@@ -1,4 +1,4 @@
-import { FONTS } from '$lib/config/fonts.js';
+import { FONTS } from '#lib/config/fonts.js';
 
 // Map of font ids to their Google Fonts URLs
 const fontUrls = Object.fromEntries(FONTS.map((f) => [f.id, f.url]));

@@ -39,21 +39,19 @@ function isValidStyle(v) {
   return v && typeof v === "object" && !Array.isArray(v);
 }
 
-const store = persisted("cv-generator:style", defaultStyle, isValidStyle);
-
 // Drop unknown values from older/malformed saves back to the defaults.
-store.update((s) => {
+function cleanStyle(s) {
   const clean = { ...defaultStyle };
   for (const [key, allowed] of Object.entries(STYLE_OPTIONS)) {
     if (allowed.includes(s[key])) clean[key] = s[key];
   }
   return clean;
-});
+}
 
-export const cvStyle = store;
+export const cvStyle = persisted("cv-generator:style", defaultStyle, isValidStyle, cleanStyle);
 
 export function resetStyle() {
-  store.set({ ...defaultStyle });
+  cvStyle.set({ ...defaultStyle });
 }
 
 /** CSS custom properties for #cv derived from the style options. */
