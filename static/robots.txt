@@ -1,11 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /api/
 Disallow: /_app/
-Disallow: /admin/
-
-# Crawl-delay for better server performance
-Crawl-delay: 1
 
 # Sitemap location
 Sitemap: https://s1mplyy.github.io/cv-builder/sitemap.xml
