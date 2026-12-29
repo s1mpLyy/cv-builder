@@ -30,4 +30,5 @@ export const FONT_PAIRINGS = [
   { label: 'Friendly', heading: 'poppins', body: 'opensans' },
   { label: 'Corporate', heading: 'montserrat', body: 'roboto' },
   { label: 'Editorial', heading: 'merriweather', body: 'lato' },
+  { label: 'Technical', heading: 'plex', body: 'plex' },
 ];
